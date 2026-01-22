@@ -1,0 +1,12 @@
+{
+  "book": {
+    "title": "The Great Gatsby",
+    "author": "F. Scott Fitzgerald",
+    "isbn": "9780451524935",
+    "publication_year": 1925,
+    "pages": 180,
+    "genre": "Fiction"
+  },
+  "expectedStatus": 200,
+  "expectedFields": ["title", "author", "isbn", "publication_year"]
+}

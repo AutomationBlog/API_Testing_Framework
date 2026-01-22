@@ -1,0 +1,45 @@
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+*.iml
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# Build
+target/
+.gradle/
+build/
+dist/
+*.jar
+
+# Logs
+logs/
+*.log
+*.log.*
+
+# Reports
+reports/
+
+# OS
+.DS_Store
+Thumbs.db
+*.class
+
+# Environment
+.env
+.env.local
+
+# Maven
+.mvn/wrapper/maven-wrapper.jar
+.mvn/wrapper/maven-wrapper.properties
+
+# Dependencies
+*.egg-info
+.m2/
+node_modules/

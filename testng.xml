@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="API Testing Framework Suite" parallel="false" thread-count="1">
+
+    <!-- <test name="Library API Tests" preserve-order="true">
+        <classes>
+            <class name="com.api.automation.tests.LibraryAPITest">
+                <methods>
+                    <include name="testSearchBooksWithValidTitle"/>
+                    <include name="testSearchBooksWithLimit"/>
+                    <include name="testGetBookByISBN"/>
+                    <include name="testSearchAuthorsByName"/>
+                    <include name="testResponseTimeWithinLimits"/>
+                    <include name="testSearchBooksByAuthor"/>
+                    <include name="testInvalidSearchQuery"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <test name="Data-Driven API Tests" preserve-order="true">
+        <classes>
+            <class name="com.api.automation.tests.LibraryAPIDataDrivenTest"/>
+        </classes>
+    </test> -->
+
+    <test name="Cucumber BDD Tests" preserve-order="true">
+        <classes>
+            <class name="com.api.automation.tests.CucumberTestRunner"/>
+        </classes>
+    </test>
+
+</suite>
