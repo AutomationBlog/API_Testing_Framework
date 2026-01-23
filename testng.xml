@@ -2,7 +2,7 @@
 <!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
 <suite name="API Testing Framework Suite" parallel="false" thread-count="1">
 
-    <!-- <test name="Library API Tests" preserve-order="true">
+    <test name="Library API Tests" preserve-order="true">
         <classes>
             <class name="com.api.automation.tests.LibraryAPITest">
                 <methods>
@@ -22,7 +22,7 @@
         <classes>
             <class name="com.api.automation.tests.LibraryAPIDataDrivenTest"/>
         </classes>
-    </test> -->
+    </test>
 
     <test name="Cucumber BDD Tests" preserve-order="true">
         <classes>
