@@ -7,10 +7,12 @@ A Maven-based API automation framework using Java, Rest Assured, Cucumber, TestN
 - **Rest Assured**: For RESTful API testing
 - **Cucumber**: For Behavior-Driven Development (BDD)
 - **TestNG**: For test execution and reporting
-- **ExtentReports with Spark**: For beautiful HTML reports
+- **ExtentReports with Spark**: For beautiful single consolidated HTML reports
+- **Automatic Report Cleanup**: Removes old reports before each test run
 - **Utility Classes**: JSON and Excel file handling
 - **Logging**: Log4j2 for comprehensive logging
 - **Configuration Management**: Externalized configuration
+- **Scenario Counting**: Thread-safe tracking of test execution for accurate report generation
 - **Sample Tests**: Real-world API examples using Open Library API
 
 ## Project Structure
@@ -52,6 +54,7 @@ API_Testing_Framework/
 │               └── books-test-data.xlsx        # Excel test data
 ├── pom.xml                                     # Maven configuration
 ├── testng.xml                                  # TestNG configuration
+├── HOOKS_GUIDE.md                              # Cucumber hooks documentation
 └── README.md                                   # This file
 ```
 
@@ -84,6 +87,28 @@ timeout=10                               # Request timeout in seconds
 log.request=true                         # Log requests
 log.response=true                        # Log responses
 ```
+
+## Cucumber Hooks
+
+The framework uses **Cucumber Hooks** for intelligent setup, teardown, and report generation. See [HOOKS_GUIDE.md](HOOKS_GUIDE.md) for detailed documentation.
+
+**Key Features:**
+- **Automatic Report Cleanup**: Old reports deleted before each test run
+- **Single Consolidated Report**: All 6 scenarios in one comprehensive HTML report
+- **Scenario Counting**: Thread-safe counter tracks execution for accurate report timing
+- **Smart Report Generation**: Report only flushed when all scenarios complete
+
+**Hook Execution:**
+- `@Before(order=0)` → Cleanup old reports + Initialize report (once per suite)
+- `@Before(order=1)` → Setup each scenario + increment counter
+- `@After(order=1)` → Log scenario results
+- `@After(order=0)` → Check counter + Generate report (once per suite)
+
+**Report Output:**
+```
+reports/APITestReport_YYYY_MM_DD_HH_MM_SS.html
+```
+Single HTML file containing all test results and execution details.
 
 ## Running Tests
 
@@ -291,6 +316,25 @@ Scenario: Test scenario
 
 ## Best Practices
 
+### Hook Management
+1. Always use explicit `order` parameter for hook execution clarity
+2. Keep each hook focused on a single responsibility
+3. Use thread-safe synchronization for shared state
+4. Log all hook execution steps for debugging
+
+### Report Generation
+1. Monitor `scenarioExecutionCount` for debugging test flow
+2. Update `EXPECTED_SCENARIO_COUNT` in Hooks.java when adding scenarios
+3. Automatic cleanup removes old reports - no manual cleanup needed
+4. Single consolidated report makes sharing with stakeholders easier
+
+### Scenario Counting
+1. Counter incremented in `@Before(order=1)` - one per scenario
+2. Counter checked in `@After(order=0)` - report only flushed when ready
+3. Synchronized blocks ensure accurate counting in concurrent execution
+4. Formula: Report flushes when `scenarioExecutionCount >= EXPECTED_SCENARIO_COUNT`
+
+### General Test Development
 1. Always use SparkReportManager for logging test execution
 2. Use configuration file for environment-specific values
 3. Use utility classes for JSON/Excel operations
@@ -298,6 +342,25 @@ Scenario: Test scenario
 5. Use meaningful test names and descriptions
 6. Log relevant information for debugging
 7. Use assertions from TestNG/AssertJ
+8. Run tests locally before committing changes
+
+## Scenario Counting Configuration
+
+If you add or remove scenarios from your feature files:
+
+1. Update `EXPECTED_SCENARIO_COUNT` in [src/test/java/com/api/automation/stepDefinitions/Hooks.java](src/test/java/com/api/automation/stepDefinitions/Hooks.java):
+```java
+private static final int EXPECTED_SCENARIO_COUNT = 6;  // Change this value
+```
+
+2. Example: If you have 10 total scenarios, set to 10:
+```java
+private static final int EXPECTED_SCENARIO_COUNT = 10;
+```
+
+3. Failure to update this can result in:
+   - Report not being generated (if set too high)
+   - Incomplete reports (if set too low)
 
 ## Support
 
@@ -309,5 +372,6 @@ This project is licensed under the MIT License.
 
 ---
 
-**Framework Version**: 1.0.0  
-**Last Updated**: January 2026
+**Framework Version**: 1.0.1  
+**Last Updated**: January 2026  
+**Latest Features**: Automatic report cleanup, single consolidated reporting, scenario counting mechanism

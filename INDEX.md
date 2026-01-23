@@ -1,46 +1,62 @@
-# 🎯 API Testing Framework - START HERE
+# 🚀 API Testing Framework
 
-Welcome! This is your entry point to the API Testing Framework.
+A comprehensive, production-ready API automation framework built with Java, Maven, Rest Assured, Cucumber, TestNG, and ExtentReports.
 
-## ⚡ Quick Start (2 minutes)
+## 📚 Documentation
+
+- **[README.md](README.md)** - Complete framework documentation
+- **[HOOKS_GUIDE.md](HOOKS_GUIDE.md)** - Cucumber hooks and test lifecycle details
+
+## ⚡ Quick Start
 
 ```bash
-cd d:\Automation\API_Testing_Framework
+# 1. Build the project
 mvn clean install
-mvn clean test
-```
 
-Then open: `reports/APITestReport_[timestamp].html`
+# 2. Run all tests
+mvn clean test
+
+# 3. View the report
+reports/APITestReport_YYYY_MM_DD_HH_MM_SS.html
+```
 
 ---
 
-## 📚 Documentation Guide
+## 📂 Project Structure
 
-### Choose Your Path:
+```
+src/
+├── main/java/com/api/automation/
+│   ├── api/              # REST API clients
+│   ├── config/           # Configuration management
+│   ├── reports/          # Report generation
+│   └── utils/            # Utility classes
+└── test/
+    ├── java/com/api/automation/
+    │   ├── stepDefinitions/
+    │   │   ├── Hooks.java              # ⭐ Test setup/teardown
+    │   │   └── LibraryAPISteps.java    # Step implementations
+    │   └── tests/
+    │       ├── LibraryAPITest.java
+    │       ├── LibraryAPIDataDrivenTest.java
+    │       └── CucumberTestRunner.java
+    └── resources/
+        ├── features/      # BDD scenarios
+        └── testdata/      # Test data files
+```
 
-**🏃 I want to start testing RIGHT NOW**
-→ Read: [GETTING_STARTED.md](GETTING_STARTED.md) (5 min)
+---
 
-**📖 I want to understand the framework**
-→ Read: [README.md](README.md) (20 min)
+## ✨ Key Features
 
-**🎬 I want a step-by-step setup**
-→ Read: [QUICKSTART.md](QUICKSTART.md) (10 min)
-
-**📊 I want to see what's included**
-→ Read: [COMPLETE_CHECKLIST.md](COMPLETE_CHECKLIST.md) (5 min)
-
-**🏗️ I want to understand the architecture**
-→ Read: [VISUAL_OVERVIEW.md](VISUAL_OVERVIEW.md) (10 min)
-
-**🛠️ I want Maven command reference**
-→ Read: [MAVEN_COMMANDS.md](MAVEN_COMMANDS.md) (5 min)
-
-**📋 I want the full project summary**
-→ Read: [PROJECT_SUMMARY.md](PROJECT_SUMMARY.md) (15 min)
-
-**📂 I want to see the file structure**
-→ Read: [PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md) (10 min)
+- ✅ **BDD Testing** with Cucumber & Gherkin
+- ✅ **REST API Testing** with Rest Assured
+- ✅ **HTML Reports** with ExtentReports Spark
+- ✅ **Cucumber Hooks** for automatic setup/teardown
+- ✅ **TestNG** for unit & data-driven tests
+- ✅ **Comprehensive Logging** with Log4j2
+- ✅ **Externalized Configuration**
+- ✅ **Utility Classes** for JSON, Excel, and Logging
 
 ---
 

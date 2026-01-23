@@ -7,39 +7,21 @@ import com.api.automation.utils.LoggerUtil;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.When;
 import io.cucumber.java.en.Then;
-import io.cucumber.java.Before;
-import io.cucumber.java.After;
 import io.restassured.response.Response;
 import org.json.JSONObject;
 import org.testng.Assert;
 
 /**
  * Cucumber step definitions for Library API tests
+ * 
+ * Note: Setup and teardown are handled by Hooks.java
+ * This class focuses solely on step implementations
  */
 public class LibraryAPISteps {
 
-    private LibraryAPI libraryAPI;
+    private LibraryAPI libraryAPI = new LibraryAPI();
     private Response response;
     private JSONObject responseBody;
-    private String testScenario;
-
-    @Before
-    public void setUp(io.cucumber.java.Scenario scenario) {
-        SparkReportManager.createTest(scenario.getName(), scenario.getId());
-        libraryAPI = new LibraryAPI();
-        testScenario = scenario.getName();
-        LoggerUtil.info("Test execution started for: " + testScenario);
-    }
-
-    @After
-    public void tearDown(io.cucumber.java.Scenario scenario) {
-        if (scenario.isFailed()) {
-            SparkReportManager.logFail("Test failed: " + scenario.getName());
-        } else {
-            SparkReportManager.logPass("Test passed: " + scenario.getName());
-        }
-        LoggerUtil.info("Test execution completed for: " + testScenario);
-    }
 
     @Given("User wants to search for a book with title {string}")
     public void userSearchesForBook(String bookTitle) {
