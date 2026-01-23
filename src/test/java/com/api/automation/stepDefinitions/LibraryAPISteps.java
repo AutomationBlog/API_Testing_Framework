@@ -16,6 +16,11 @@ import org.testng.Assert;
  * 
  * Note: Setup and teardown are handled by Hooks.java
  * This class focuses solely on step implementations
+ * Supports all 4 test scenarios:
+ * 1. JUnit with JUnit hooks
+ * 2. TestNG with TestNG hooks
+ * 3. JUnit with Cucumber hooks
+ * 4. TestNG with Cucumber hooks
  */
 public class LibraryAPISteps {
 
@@ -33,6 +38,18 @@ public class LibraryAPISteps {
     public void userSearchesForBooksByAuthor(String author) {
         SparkReportManager.logInfo("Searching for book with author: " + author);
         LoggerUtil.info("Searching for book: " + author);
+    }
+
+    @Given("User wants to get book details for ISBN {string}")
+    public void userWantsToGetBookDetails(String isbn) {
+        SparkReportManager.logInfo("Getting book details for ISBN: " + isbn);
+        LoggerUtil.info("Getting book details for ISBN: " + isbn);
+    }
+
+    @Given("User wants to search for authors with name {string}")
+    public void userWantsToSearchForAuthors(String authorName) {
+        SparkReportManager.logInfo("Searching for authors with name: " + authorName);
+        LoggerUtil.info("Searching for authors: " + authorName);
     }
 
     @When("User calls the search book API with title {string}")

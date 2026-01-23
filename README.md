@@ -1,19 +1,72 @@
-# API Testing Framework
+# API Testing Framework - 4 Complete Scenarios
 
-A Maven-based API automation framework using Java, Rest Assured, Cucumber, TestNG, and Spark HTML reports for comprehensive API testing with BDD support.
+A comprehensive Maven-based API automation framework supporting **4 distinct testing scenarios** using Java 21, Rest Assured, Cucumber, JUnit, TestNG, and ExtentReports for advanced API testing with BDD support.
+
+## 🎯 4 Testing Scenarios
+
+### Scenario 1: API Testing using JUnit with JUnit Hooks
+```bash
+mvn test -Dtest=LibraryAPIJUnitTest
+```
+- **Framework**: JUnit 4
+- **Hooks**: JUnitCommonHooks
+- **Tests**: 5 test methods
+- **Reports**: SparkReport HTML
+- **Best For**: Quick unit testing
+
+### Scenario 2: API Testing using TestNG
+```bash
+mvn test -Dtest=LibraryAPITestNGTest
+```
+- **Framework**: TestNG
+- **Hooks**: TestNG Annotations
+- **Tests**: 6 test methods
+- **Reports**: SparkReport HTML
+- **Best For**: Advanced testing with data providers
+
+### Scenario 3: API Testing using JUnit with Cucumber
+```bash
+mvn test -Dtest=CucumberJUnitRunner
+```
+- **Framework**: JUnit + Cucumber
+- **Hooks**: Cucumber JUnit Hooks
+- **Scenarios**: 6 BDD scenarios
+- **Reports**: SparkReport + Cucumber JSON
+- **Best For**: BDD with JUnit execution
+
+### Scenario 4: API Testing using TestNG with Cucumber
+```bash
+mvn test -Dtest=CucumberTestNGRunner
+```
+- **Framework**: TestNG + Cucumber
+- **Hooks**: Cucumber TestNG Hooks
+- **Scenarios**: 6 BDD scenarios
+- **Reports**: SparkReport + Cucumber JSON
+- **Best For**: BDD with TestNG execution
 
 ## Features
 
-- **Rest Assured**: For RESTful API testing
-- **Cucumber**: For Behavior-Driven Development (BDD)
-- **TestNG**: For test execution and reporting
-- **ExtentReports with Spark**: For beautiful single consolidated HTML reports
-- **Automatic Report Cleanup**: Removes old reports before each test run
-- **Utility Classes**: JSON and Excel file handling
-- **Logging**: Log4j2 for comprehensive logging
-- **Configuration Management**: Externalized configuration
-- **Scenario Counting**: Thread-safe tracking of test execution for accurate report generation
-- **Sample Tests**: Real-world API examples using Open Library API
+✅ **Multiple Testing Frameworks**
+- JUnit 4.13.2
+- TestNG 7.10.2
+- Cucumber 7.18.0
+
+✅ **Comprehensive Reporting**
+- ExtentReports with Spark HTML
+- Cucumber JSON and HTML reports
+- Log4j2 file logging
+
+✅ **Reusable Components**
+- Single ApiClient across all scenarios
+- Single LibraryAPI wrapper
+- Single SparkReportManager
+- Shared utilities and test data
+
+✅ **Best Practices**
+- Proper error handling
+- Detailed logging at each step
+- Clear separation of concerns
+- DRY principle implementation
 
 ## Project Structure
 
@@ -21,33 +74,58 @@ A Maven-based API automation framework using Java, Rest Assured, Cucumber, TestN
 API_Testing_Framework/
 ├── src/
 │   ├── main/
-│   │   ├── java/
-│   │   │   └── com/api/automation/
-│   │   │       ├── api/
-│   │   │       │   ├── ApiClient.java          # REST API client
-│   │   │       │   └── LibraryAPI.java         # Library API endpoints
-│   │   │       ├── config/
-│   │   │       │   └── ConfigLoader.java       # Configuration management
-│   │   │       ├── reports/
-│   │   │       │   └── SparkReportManager.java # Report generation
-│   │   │       └── utils/
-│   │   │           ├── JsonUtil.java           # JSON utilities
-│   │   │           ├── ExcelUtil.java          # Excel utilities
-│   │   │           └── LoggerUtil.java         # Logging utilities
+│   │   ├── java/com/api/automation/
+│   │   │   ├── api/
+│   │   │   │   ├── ApiClient.java          # REST API client (Shared)
+│   │   │   │   └── LibraryAPI.java         # Library API (Shared)
+│   │   │   ├── config/
+│   │   │   │   └── ConfigLoader.java       # Configuration (Shared)
+│   │   │   ├── reports/
+│   │   │   │   └── SparkReportManager.java # Reporting (Shared)
+│   │   │   └── utils/
+│   │   │       ├── JsonUtil.java           # JSON utilities (Shared)
+│   │   │       ├── ExcelUtil.java          # Excel utilities (Shared)
+│   │   │       ├── LoggerUtil.java         # Logging (Shared)
+│   │   │       └── TestDataUtil.java       # Test data (Shared)
 │   │   └── resources/
-│   │       ├── config.properties               # Configuration file
-│   │       └── log4j2.properties               # Logging configuration
+│   │       ├── config.properties
+│   │       └── log4j2.properties
 │   └── test/
-│       ├── java/
-│       │   └── com/api/automation/
-│       │       ├── stepDefinitions/
-│       │       │   └── LibraryAPISteps.java    # Cucumber step definitions
-│       │       └── tests/
-│       │           ├── LibraryAPITest.java     # TestNG tests
-│       │           └── CucumberTestRunner.java # Cucumber runner
+│       ├── java/com/api/automation/
+│       │   ├── hooks/
+│       │   │   ├── junit/
+│       │   │   │   ├── JUnitCommonHooks.java      # Scenario 1
+│       │   │   │   └── JUnitCucumberHooks.java    # Scenario 3
+│       │   │   └── testng/
+│       │   │       ├── TestNGHooks.java
+│       │   │       └── TestNGCucumberHooks.java   # Scenario 4
+│       │   ├── stepDefinitions/
+│       │   │   ├── Hooks.java
+│       │   │   └── LibraryAPISteps.java           # Shared steps
+│       │   ├── testrunner/
+│       │   │   ├── CucumberJUnitRunner.java       # Scenario 3
+│       │   │   └── CucumberTestNGRunner.java      # Scenario 4
+│       │   └── tests/
+│       │       ├── LibraryAPIJUnitTest.java       # Scenario 1
+│       │       └── LibraryAPITestNGTest.java      # Scenario 2
 │       └── resources/
 │           ├── features/
-│           │   ├── SearchBooks.feature        # BDD feature files
+│           │   ├── SearchBooks.feature            # 6 scenarios
+│           │   └── BookDetails.feature
+│           └── testdata/
+│               └── book-data.json                  # Shared test data
+├── reports/
+│   ├── APITestReport_*.html
+│   ├── cucumber-*.json
+│   └── cucumber-*.html
+├── logs/
+│   └── app.log
+├── pom.xml
+├── testng.xml
+├── API_TESTING_FRAMEWORK_GUIDE.md
+├── FRAMEWORK_QUICK_REFERENCE.md
+├── IMPLEMENTATION_SUMMARY.md
+└── README.md
 │           │   └── BookDetails.feature
 │           └── testdata/
 │               ├── book-data.json              # Test data

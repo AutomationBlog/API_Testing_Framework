@@ -1,12 +1,143 @@
 {
-  "book": {
-    "title": "The Great Gatsby",
-    "author": "F. Scott Fitzgerald",
-    "isbn": "9780451524935",
-    "publication_year": 1925,
-    "pages": 180,
-    "genre": "Fiction"
-  },
-  "expectedStatus": 200,
-  "expectedFields": ["title", "author", "isbn", "publication_year"]
+  "testBooks": [
+    {
+      "id": "1",
+      "title": "The Great Gatsby",
+      "author": "F. Scott Fitzgerald",
+      "isbn": "9780743273565",
+      "publishYear": 1925,
+      "description": "A classic American novel set in the Jazz Age."
+    },
+    {
+      "id": "2",
+      "title": "To Kill a Mockingbird",
+      "author": "Harper Lee",
+      "isbn": "9780061120084",
+      "publishYear": 1960,
+      "description": "A gripping tale of racial injustice and childhood innocence."
+    },
+    {
+      "id": "3",
+      "title": "1984",
+      "author": "George Orwell",
+      "isbn": "9780451524935",
+      "publishYear": 1949,
+      "description": "A dystopian novel about totalitarianism and surveillance."
+    },
+    {
+      "id": "4",
+      "title": "Pride and Prejudice",
+      "author": "Jane Austen",
+      "isbn": "9780141439518",
+      "publishYear": 1813,
+      "description": "A romantic novel of manners and social commentary."
+    },
+    {
+      "id": "5",
+      "title": "The Catcher in the Rye",
+      "author": "J.D. Salinger",
+      "isbn": "9780316769174",
+      "publishYear": 1951,
+      "description": "A coming-of-age story of teenage angst and alienation."
+    }
+  ],
+  "testAuthors": [
+    {
+      "id": "1",
+      "name": "J.K. Rowling",
+      "nationality": "British",
+      "birthYear": 1965,
+      "notable": "Harry Potter series"
+    },
+    {
+      "id": "2",
+      "name": "George Orwell",
+      "nationality": "British",
+      "birthYear": 1903,
+      "notable": "1984, Animal Farm"
+    },
+    {
+      "id": "3",
+      "name": "Jane Austen",
+      "nationality": "British",
+      "birthYear": 1775,
+      "notable": "Pride and Prejudice, Emma"
+    },
+    {
+      "id": "4",
+      "name": "F. Scott Fitzgerald",
+      "nationality": "American",
+      "birthYear": 1896,
+      "notable": "The Great Gatsby"
+    },
+    {
+      "id": "5",
+      "name": "Harper Lee",
+      "nationality": "American",
+      "birthYear": 1926,
+      "notable": "To Kill a Mockingbird"
+    }
+  ],
+  "searchQueries": [
+    {
+      "id": "1",
+      "query": "The Great Gatsby",
+      "expectedResultCount": 5,
+      "expectedStatus": 200
+    },
+    {
+      "id": "2",
+      "query": "Harry Potter",
+      "expectedResultCount": 7,
+      "expectedStatus": 200
+    },
+    {
+      "id": "3",
+      "query": "1984",
+      "expectedResultCount": 3,
+      "expectedStatus": 200
+    },
+    {
+      "id": "4",
+      "query": "Dune",
+      "expectedResultCount": 8,
+      "expectedStatus": 200
+    },
+    {
+      "id": "5",
+      "query": "Moby Dick",
+      "expectedResultCount": 4,
+      "expectedStatus": 200
+    }
+  ],
+  "testScenarios": {
+    "scenario1": {
+      "name": "API Testing using JUnit with JUnit Hooks",
+      "testFramework": "JUnit",
+      "hooks": "JUnit Common Hooks",
+      "runner": "Direct JUnit Test Class",
+      "reports": "SparkReport HTML"
+    },
+    "scenario2": {
+      "name": "API Testing using TestNG",
+      "testFramework": "TestNG",
+      "hooks": "TestNG Annotations",
+      "runner": "Direct TestNG Test Class",
+      "reports": "SparkReport HTML"
+    },
+    "scenario3": {
+      "name": "API Testing using JUnit with Cucumber",
+      "testFramework": "JUnit",
+      "hooks": "Cucumber JUnit Hooks",
+      "runner": "CucumberJUnitRunner",
+      "reports": "SparkReport HTML + Cucumber JSON"
+    },
+    "scenario4": {
+      "name": "API Testing using TestNG with Cucumber",
+      "testFramework": "TestNG",
+      "hooks": "Cucumber TestNG Hooks",
+      "runner": "CucumberTestNGRunner",
+      "reports": "SparkReport HTML + Cucumber JSON"
+    }
+  }
 }
