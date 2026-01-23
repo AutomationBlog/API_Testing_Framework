@@ -7,19 +7,13 @@ import org.testng.annotations.DataProvider;
 /**
  * Cucumber TestNG Runner for BDD tests
  * Executes feature files using TestNG framework
+ * Uses common hooks from com.api.automation.stepDefinitions
  */
-@CucumberOptions(
-        features = "src/test/resources/features",
-        glue = {"com.api.automation.stepDefinitions", "com.api.automation.hooks.testng"},
-        plugin = {
-                "pretty",
-                "html:reports/cucumber-testng-report.html",
-                "json:reports/cucumber-testng-report.json"
-        },
-        monochrome = true,
-        tags = "",
-        dryRun = false
-)
+@CucumberOptions(features = "src/test/resources/features", glue = { "com.api.automation.stepDefinitions" }, plugin = {
+        "pretty",
+        "html:reports/cucumber-testng-report.html",
+        "json:reports/cucumber-testng-report.json"
+}, monochrome = true, tags = "", dryRun = false)
 public class CucumberTestNGRunner extends AbstractTestNGCucumberTests {
 
     @Override

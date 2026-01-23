@@ -7,9 +7,10 @@ import io.cucumber.java.After;
 import java.io.File;
 
 /**
- * Cucumber Hooks for test setup and teardown
+ * Common Cucumber Hooks for JUnit and TestNG
  * Manages SparkReport initialization and cleanup
  * Ensures single consolidated report for entire test suite
+ * Used by both JUnit and TestNG test runners
  */
 public class Hooks {
 
@@ -17,7 +18,7 @@ public class Hooks {
     private static volatile boolean reportInitialized = false;
     private static volatile int scenarioExecutionCount = 0;
     private static final Object LOCK = new Object();
-    
+
     // Expected number of scenarios - update this if you add more feature scenarios
     private static final int EXPECTED_SCENARIO_COUNT = 6;
 
@@ -32,7 +33,7 @@ public class Hooks {
             if (!reportInitialized) {
                 // Clean up old reports before initializing new one
                 cleanupOldReports();
-                
+
                 SparkReportManager.initializeReport();
                 LoggerUtil.info("SparkReport initialized for test suite");
                 reportInitialized = true;
@@ -48,9 +49,9 @@ public class Hooks {
     private static void cleanupOldReports() {
         File reportsDir = new File(System.getProperty("user.dir") + "/reports");
         if (reportsDir.exists() && reportsDir.isDirectory()) {
-            File[] htmlFiles = reportsDir.listFiles((dir, name) -> 
-                name.endsWith(".html") && name.startsWith("APITestReport_"));
-            
+            File[] htmlFiles = reportsDir
+                    .listFiles((dir, name) -> name.endsWith(".html") && name.startsWith("APITestReport_"));
+
             if (htmlFiles != null && htmlFiles.length > 0) {
                 for (File file : htmlFiles) {
                     if (file.delete()) {
@@ -93,7 +94,8 @@ public class Hooks {
 
     /**
      * Flush report after last scenario
-     * Runs after each scenario but only actually flushes when all scenarios are complete
+     * Runs after each scenario but only actually flushes when all scenarios are
+     * complete
      */
     @After(order = 0)
     public void flushReport() {
