@@ -53,6 +53,23 @@
             <version>${testng.version}</version>
         </dependency>
 
+        <!-- JUnit and Cucumber JUnit -->
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>4.13.2</version>
+        </dependency>
+        <dependency>
+            <groupId>io.cucumber</groupId>
+            <artifactId>cucumber-junit</artifactId>
+            <version>${cucumber.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.vintage</groupId>
+            <artifactId>junit-vintage-engine</artifactId>
+            <version>5.10.1</version>
+        </dependency>
+
         <!-- JSON Processing -->
         <dependency>
             <groupId>org.json</groupId>

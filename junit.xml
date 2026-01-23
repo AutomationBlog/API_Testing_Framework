@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  JUnit Test Suite Configuration
+  This file is used to configure JUnit test execution
+  Run with: mvn test -Dtest=JUnitTestSuite
+-->
+<suite name="API Testing Framework - JUnit Suite" 
+       xmlns="http://maven.apache.org/POM/4.0.0">
+
+    <!-- JUnit Standalone Tests -->
+    <test name="JUnit Standalone API Tests">
+        <classes>
+            <class name="com.api.automation.testrunner.LibraryAPIJUnitRunner"/>
+        </classes>
+    </test>
+
+    <!-- Cucumber BDD Tests with JUnit Runner -->
+    <test name="Cucumber BDD Tests - JUnit Runner">
+        <classes>
+            <class name="com.api.automation.testrunner.CucumberJUnitRunner"/>
+        </classes>
+    </test>
+
+</suite>
