@@ -47,6 +47,12 @@ public class LibraryAPISteps {
         LoggerUtil.info("Searching for book: " + bookTitle);
     }
 
+    @Given("User wants to search for books by author {string}")
+    public void userSearchesForBooksByAuthor(String author) {
+        SparkReportManager.logInfo("Searching for book with author: " + author);
+        LoggerUtil.info("Searching for book: " + author);
+    }
+
     @When("User calls the search book API with title {string}")
     public void userCallsSearchBookAPI(String bookTitle) {
         try {

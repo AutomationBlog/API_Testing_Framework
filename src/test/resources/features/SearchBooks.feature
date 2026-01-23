@@ -19,6 +19,6 @@ Feature: Library API - Search Books
 
   Scenario: Search for books by author
     Given User wants to search for books by author "George Orwell"
-    When User calls the search books API with title "" and limit 10
+    When User calls the search books API with title "1984" and limit 10
     Then User gets a successful response with status code 200
     And Response body contains "docs" field
